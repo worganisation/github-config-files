@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v0.14.3 (2026-11-29)
+
+### Bug Fixes
+
+- **notifications**: Keep release highlights factual and proportionate
+  ([#411](https://github.com/worganisation/github-config-files/pull/411),
+  [`920f3de`](https://github.com/worganisation/github-config-files/commit/920f3de4c6b98a8f4afa86076fe9b4b6b6a6f84e))
+
+
 ## v0.14.2 (2026-11-27)
 
 ### Bug Fixes
