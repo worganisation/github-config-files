@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v0.14.4 (2026-11-29)
+
+### Bug Fixes
+
+- **notifications**: Identify releases in mobile previews
+  ([#412](https://github.com/worganisation/github-config-files/pull/412),
+  [`eb779cc`](https://github.com/worganisation/github-config-files/commit/eb779cc9df1dc0d2a81902e05719d04729e45dab))
+
+
 ## v0.14.3 (2026-11-29)
 
 ### Bug Fixes
