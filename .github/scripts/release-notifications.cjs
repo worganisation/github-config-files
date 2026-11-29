@@ -41,8 +41,8 @@ async function requestReleaseCopy(notes, prompt, format) {
  * @returns {string} Release text with generated citations and routine sync noise removed.
  */
 function releaseCopySource(notes) {
-  const lines = notes
-    .replace(/^### Bug Fixes[ \t]*$/gim, '')
+  const lines = notes.replaceAll('\r\n', '\n')
+    .replace(/^### Bug Fixes[ \t]*$/gim, '### Changes')
     .replace(/ \(\[(?:#\d+|`[0-9a-f]+`)\]\(https:\/\/github\.com\/[^()\s]+\)(?:, \[`[0-9a-f]+`\]\(https:\/\/github\.com\/[^()\s]+\))?\)[ \t]*$/gm, '')
     .split('\n')
   const workflowPin = /^\s*[-*]\s+\*\*sync\*\*:\s+pin github-config-files workflows to \d+\.\d+\.\d+[ \t]*$/i
