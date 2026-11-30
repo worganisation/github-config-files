@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v0.14.5 (2026-11-30)
+
+### Bug Fixes
+
+- **slack**: Report per-Pi deployment outcomes
+  ([#413](https://github.com/worganisation/github-config-files/pull/413),
+  [`7aa5e27`](https://github.com/worganisation/github-config-files/commit/7aa5e271078aa599a6589ff673a4cc1bae37cc18))
+
+
 ## v0.14.4 (2026-11-29)
 
 ### Bug Fixes
