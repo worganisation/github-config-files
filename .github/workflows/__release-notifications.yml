@@ -52,9 +52,24 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/release-sync-links
 
+      - name: Download Pi deployment results
+        id: pi-results
+        if: >-
+          github.repository == 'worganisation/wg-scripts' &&
+          github.event.workflow_run.name == 'Deploy Release' &&
+          github.event.workflow_run.event == 'release'
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pi-deploy-${{ github.event.workflow_run.run_attempt }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/pi-results-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Report release
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
+          PI_RESULTS_DIR: ${{ steps.pi-results.outcome == 'success' && steps.pi-results.outputs.download-path || '' }}
           SYNC_LINKS_DIR: ${{ steps.sync-links.outcome == 'success' && steps.sync-links.outputs.download-path || '' }}
           SLACK_PRODUCT_NAME: ${{ vars.SLACK_PRODUCT_NAME }}
           RELEASE_MESSAGE_TITLE_EMOJI: ${{ vars.RELEASE_MESSAGE_TITLE_EMOJI }}
