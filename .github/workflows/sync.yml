@@ -43,9 +43,10 @@ jobs:
           # opt in explicitly per-entry via `deleteOrphaned: true`.
           DELETE_ORPHANED: false
           SKIP_PR: false
-          COMMIT_PREFIX: ''
-          ORIGINAL_MESSAGE: true
-          COMMIT_AS_PR_TITLE: true
+          COMMIT_PREFIX: 'chore:'
+          PR_TITLE: >-
+            chore: sync shared configuration from github-config-files
+            ${{ github.event.release.tag_name || github.ref_name }}
           REVIEWERS: worgarside
           PR_LABELS: sync
 
@@ -84,11 +85,9 @@ jobs:
           path: ${{ runner.temp }}/sync-prs.json
           if-no-files-found: error
 
-      - name: Update PR titles and apply merge policy
+      - name: Apply merge policy
         env:
           GH_TOKEN: ${{ secrets.WORGARSIDE_DEV_TOKEN }}
-          # yamllint disable-line rule:line-length
-          COMMIT_MESSAGE: 'chore(sync): pin github-config-files workflows to ${{ github.event.release.tag_name || github.ref_name }}'
           PULL_REQUEST_URLS: ${{ steps.sync.outputs.pull_request_urls || '[]' }}
         # yamllint disable rule:line-length
         run: |
@@ -96,7 +95,6 @@ jobs:
           for url in $arr; do
               pr_status=$(gh pr view "$url" --json state -q '.state')
               if [[ "$pr_status" == "OPEN" ]]; then
-                  gh pr edit "${url}" --title "${COMMIT_MESSAGE}"
                   if [[ "${url,,}" != https://github.com/worganisation/* ]]; then
                       gh pr merge "${url}" --delete-branch --squash --auto
                   fi

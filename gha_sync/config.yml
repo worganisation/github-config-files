@@ -53,7 +53,6 @@ group:
       worganisation/home-assistant-config-validator
       worganisation/led-matrix-controller
       worganisation/pre-commit-hooks-dependency-sync
-      worgarside/python-template
       worganisation/smart-mini-crt-interface
       worganisation/very-slow-movie-player
       worganisation/wg-scripts
@@ -73,7 +72,6 @@ group:
       worganisation/home-assistant-config-validator
       worganisation/led-matrix-controller
       worganisation/pre-commit-hooks-dependency-sync
-      worgarside/python-template
       worganisation/smart-mini-crt-interface
       worganisation/wg-scripts
       worganisation/wg-utilities
@@ -93,7 +91,6 @@ group:
       worganisation/home-assistant-config-validator
       worganisation/led-matrix-controller
       worganisation/pre-commit-hooks-dependency-sync
-      worgarside/python-template
       worganisation/smart-mini-crt-interface
       worganisation/very-slow-movie-player
       worganisation/wg-scripts
@@ -122,13 +119,6 @@ group:
       worganisation/smart-mini-crt-interface
       worganisation/wg-utilities
 
-  # The personal template retains its independent Dependabot policy.
-  - files:
-      - source: gha_sync/configs/dependabot.yml
-        dest: .github/dependabot.yml
-    repos: |
-      worgarside/python-template
-
   # Prek Auto-Update - identical for every repo on the prek/PSR pattern, no
   # per-repo variation, so this is a plain synced file rather than a
   # per-repo template entry.
@@ -148,16 +138,6 @@ group:
       worganisation/pre-commit-hooks-dependency-sync
       worganisation/wg-scripts
 
-  # Release Drafter - only the repos still on the legacy label-based release
-  # mechanism (__ci-validation.yml / __ci-deployment.yml) need this. Repos
-  # migrated to python-semantic-release generate their own GitHub releases
-  # directly and must NOT receive this file.
-  - files:
-      - source: gha_sync/configs/release-drafter.yml
-        dest: .github/release-drafter.yml
-    repos: |
-      worgarside/python-template
-
   # No Custom Labels
   # The only exclusion is `home-assistant`, which has its own repo_labels.yml:
   # https://github.com/worganisation/home-assistant/blob/main/.github/repo_labels.yml
@@ -172,7 +152,6 @@ group:
       worganisation/home-assistant-config-validator
       worganisation/led-matrix-controller
       worganisation/pre-commit-hooks-dependency-sync
-      worgarside/python-template
       worganisation/smart-mini-crt-interface
       worganisation/very-slow-movie-player
       worganisation/wg-scripts
@@ -189,36 +168,9 @@ group:
       worganisation/home-assistant-config-validator
       worganisation/led-matrix-controller
       worganisation/pre-commit-hooks-dependency-sync
-      worgarside/python-template
       worganisation/smart-mini-crt-interface
       worganisation/very-slow-movie-player
       worganisation/wg-scripts
-
-  # Standard CI Validation with version bump in pyproject.toml
-  # Only for repos still on the legacy label-based release mechanism - repos
-  # migrated to python-semantic-release have their own bespoke
-  # unit-tests.yml/semantic-release.yml and must NOT receive this.
-  - files:
-      - source: gha_sync/workflows/template/ci_validation.template.yml
-        dest: .github/workflows/ci_validation.yml
-        template:
-          build_branch: ${{ github.ref }}
-          python_version: '3.12'
-    repos: |
-      worgarside/python-template
-
-  # Standard CI Deployment with version bump in pyproject.toml
-  # Same caveat as Standard CI Validation above.
-  - files:
-      - source: gha_sync/workflows/template/ci_deployment.template.yml
-        dest: .github/workflows/ci_deployment.yml
-        template:
-          build_branch: ${{ github.ref }}
-          python_version: '3.12'
-          release_tag: ${{ needs.ci-validation.outputs.release-tag }}
-          update_pyproject_toml: 'true'
-    repos: |
-      worgarside/python-template
 
 worganisation/esphome:
   # Hooks need no Python project environment; published releases propose submodule updates.
