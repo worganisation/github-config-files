@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v0.14.6 (2026-12-01)
+
+### Bug Fixes
+
+- Create repository sync PRs with chore titles
+  ([#414](https://github.com/worganisation/github-config-files/pull/414),
+  [`7471ff4`](https://github.com/worganisation/github-config-files/commit/7471ff44f1d8909477225455562e244bc4530fe7))
+
+
 ## v0.14.5 (2026-11-30)
 
 ### Bug Fixes
