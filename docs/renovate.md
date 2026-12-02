@@ -11,6 +11,7 @@ on its default branch. The app is available at
 
 ## Policy
 
+- Routine dependency releases must be at least seven days old before Renovate opens an update PR. Renovate holds updates that require a release timestamp until one is available.
 - Routine update branches are created on Mondays between 00:00 and 06:59 in
   `Europe/London`, subject to the hosted app's execution schedule.
 - Each repository has at most three concurrent update PRs, with one new PR per
