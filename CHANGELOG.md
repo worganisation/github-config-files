@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v0.14.7 (2026-12-10)
+
+### Chores
+
+- Add a seven-day Renovate cooldown
+  ([#415](https://github.com/worganisation/github-config-files/pull/415),
+  [`1a489c8`](https://github.com/worganisation/github-config-files/commit/1a489c83125ad7a5bfcf4b24b88769f5ac1f2503))
+
+- **renovate**: Shorten the patch release cooldown
+  ([#416](https://github.com/worganisation/github-config-files/pull/416),
+  [`849771d`](https://github.com/worganisation/github-config-files/commit/849771d20ad23b5ce89a124769379ef461c26a87))
+
+
 ## v0.14.6 (2026-12-01)
 
 ### Bug Fixes
