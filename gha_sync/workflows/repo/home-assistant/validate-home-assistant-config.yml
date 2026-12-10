@@ -131,7 +131,7 @@ jobs:
           echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
 
       - name: Validate Configuration
-        uses: worgarside/action-home-assistant@2dd460169a029cff37f27b0cf91e88781ad442b1 # main
+        uses: worgarside/action-home-assistant@414335fa01795b55e3146e29a402d4c5a4e02965 # main
         with:
           path: .
           secrets: secrets.fake.yaml
