@@ -18,6 +18,8 @@ tags to digests, and opens dependency PRs without enabling Renovate automerge.
 
 The named `renovate-default.json` preset is selected with `github>worganisation/github-config-files:renovate-default`. It permits updates whenever Renovate runs, with at most 10 open Renovate PRs per repository and one new PR per hour. Merges remain manual. Mend controls job frequency independently of the preset.
 
+The named preset waits three days for patches and seven days for other updates. For Docker images on `ghcr.io`, Renovate applies these delays only when it has a release timestamp. Images without a timestamp can proceed on the next eligible run.
+
 ## Migrating from Dependabot
 
 1. Install the Mend Renovate GitHub App for the repository.

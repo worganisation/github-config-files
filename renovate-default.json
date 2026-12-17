@@ -23,6 +23,16 @@
   },
   "packageRules": [
     {
+      "description": "Apply release age to GHCR images when a timestamp is available.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/**"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
       "description": "Group routine GitHub Actions updates.",
       "matchManagers": [
         "github-actions"
