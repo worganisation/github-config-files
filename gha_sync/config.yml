@@ -11,6 +11,7 @@ group:
       worganisation/authentik
       worganisation/backplane
       worganisation/dockarr
+      worganisation/ekenabben
       worganisation/esphome
       worganisation/frigate-config
       worganisation/gpu-worker
@@ -46,6 +47,7 @@ group:
         deleteOrphaned: true
     repos: |
       worganisation/backplane
+      worganisation/ekenabben
       worganisation/esphome
       worganisation/gpu-worker
       worganisation/home-assistant
@@ -65,6 +67,7 @@ group:
         deleteOrphaned: true
     repos: |
       worganisation/backplane
+      worganisation/ekenabben
       worganisation/esphome
       worganisation/gpu-worker
       worganisation/home-assistant
@@ -101,6 +104,7 @@ group:
       - .github/dependabot.yml
     repos: |
       worganisation/backplane
+      worganisation/ekenabben
       worganisation/esphome
       worganisation/gpu-worker
       worganisation/home-assistant
@@ -128,6 +132,7 @@ group:
         deleteOrphaned: true
     repos: |
       worganisation/backplane
+      worganisation/ekenabben
       worganisation/esphome
       worganisation/frigate-config
       worganisation/gpu-worker
@@ -146,6 +151,7 @@ group:
       - .github/repo_labels.yml
     repos: |
       worganisation/backplane
+      worganisation/ekenabben
       worganisation/esphome
       worganisation/gpu-worker
       worganisation/home-assistant-appdaemon
@@ -162,6 +168,7 @@ group:
       - .yamllint
     repos: |
       worganisation/backplane
+      worganisation/ekenabben
       worganisation/esphome
       worganisation/gpu-worker
       worganisation/home-assistant-appdaemon
@@ -171,6 +178,19 @@ group:
       worganisation/smart-mini-crt-interface
       worganisation/very-slow-movie-player
       worganisation/wg-scripts
+
+worganisation/ekenabben:
+  - source: gha_sync/workflows/template/semantic-release.template.yml
+    dest: .github/workflows/semantic-release.yml
+    template:
+      python_version: '3.14'
+      force_deployment_expr: ${{ inputs.force-deployment != 'auto' && inputs.force-deployment || '' }}
+  - source: gha_sync/workflows/template/prek-hooks.template.yml
+    dest: .github/workflows/prek-hooks.yml
+    template:
+      concurrency_group: prek-hooks-${{ github.ref }}
+      python_version: ''
+      sync_project_dependencies: 'false'
 
 worganisation/esphome:
   # Hooks need no Python project environment; published releases propose submodule updates.
